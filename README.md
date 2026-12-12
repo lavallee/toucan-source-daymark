@@ -22,7 +22,8 @@ databases at Daymark 0.6.0's schema (schema 6).
 
 ```sh
 uv tool install "toucan-source-daymark @ git+https://github.com/lavallee/toucan-source-daymark"
-toucan-source-daymark --version
+toucan-source-daymark --version   # toucan-source-daymark 0.1.2
+toucan-source-daymark list        # {"sources": [{"ref": "home/site", ...}]}
 ```
 
 `uv tool install` puts the executable in `~/.local/bin` together with its own copy
@@ -64,6 +65,13 @@ toucan sources                       # lists daymark and its projects
 toucan --canvas C plan bind daymark home/site
 toucan --canvas C plan view add board --group-by stage
 ```
+
+## Non-goals
+
+- **No database lifecycle management:** Never creates, upgrades, or downgrades a Daymark SQLite file; use the `daymark` CLI for migrations and backups.
+- **No task deletion:** Removing work is a Daymark decision (`daymark cancel`, `daymark archive`), not a canvas drag operation.
+- **No roll-ups or reporting:** Progress, health, and milestone summaries live in Daymark (`daymark plan`, `GET /v1/projects/{id}/plan`).
+- **No tight coupling:** Neither toucan nor Daymark imports or depends on the other; this adapter bridges them solely over `toucan.plan/1` JSON on stdin/stdout.
 
 ## The protocol
 
